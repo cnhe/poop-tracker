@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Poop Tracker - Home Screen Widget</title>
+  <title>Poly Poop Tracker</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="Poop Tracker">
+  <meta name="apple-mobile-web-app-title" content="Poly Poop Tracker">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#5D4037">
   <link id="appFavicon" rel="icon" type="image/png" href="">
@@ -34,36 +34,24 @@
     <header class="flex items-center justify-between pt-2">
       <div>
         <h1 class="text-2xl font-bold tracking-tight text-[#3E2723] flex items-center gap-2">
-          <span>💩</span> Poop Tracker
+          <span>💩</span> Poly Poop Tracker
         </h1>
-        <p class="text-xs text-[#6D4C41] font-medium">Quick Tap Widget &amp; Pattern Log</p>
       </div>
-      <div class="flex items-center gap-2">
-        <button id="openInstallGuideBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#5D4037] hover:bg-[#4E342E] text-[#FAF6EE] shadow-xs transition-colors cursor-pointer">
-          <span>📱</span> Download App
-        </button>
-        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#EFE6D5] text-[#5D4037] border border-[#DFD1B8]">
-          v4.4
-        </span>
-      </div>
+      <button id="openInstallGuideBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#5D4037] hover:bg-[#4E342E] text-[#FAF6EE] shadow-xs transition-colors cursor-pointer">
+        <span>📱</span> Download App
+      </button>
     </header>
 
-    <!-- Interactive Widget Card (Simulating Home Screen Tap Target) -->
+    <!-- Interactive Widget Card -->
     <section class="bg-[#FFFDF9] rounded-3xl p-6 shadow-sm border border-[#E8DEC8] flex flex-col items-center text-center relative overflow-hidden">
-      <div class="absolute top-3 left-4 text-[10px] font-bold tracking-wider uppercase text-[#6D4C41] bg-[#F5EFE2] px-2 py-0.5 rounded-md">
-        Home Screen Widget Preview
-      </div>
-
-      <div class="mt-4 mb-2">
+      <div class="mt-1 mb-2">
         <button id="quickLogBtn" class="group relative w-32 h-32 rounded-3xl bg-gradient-to-b from-[#6D4C41] to-[#4E342E] hover:from-[#5D4037] hover:to-[#3E2723] active:scale-95 text-[#FAF6EE] shadow-lg shadow-[#3E2723]/20 transition-all duration-200 flex flex-col items-center justify-center cursor-pointer select-none focus:outline-none focus:ring-4 focus:ring-[#D7CCC8]">
           <span class="text-5xl transition-transform group-hover:scale-110 group-active:scale-90 select-none">💩</span>
           <span class="mt-2 text-xs font-bold tracking-wide uppercase text-[#EFE6D5]">Tap to Log</span>
         </button>
       </div>
 
-      <p class="text-xs text-[#8D6E63] mt-2">
-        Instant 1-tap logging, with an optional time edit &amp; short note.
-      </p>
+
 
       <!-- Running Totals (Day & Week) + Last Recorded -->
       <div class="w-full mt-5 pt-5 border-t border-[#EFE6D5] space-y-2.5">
@@ -97,7 +85,6 @@
           <h2 class="text-sm font-bold uppercase tracking-wider text-[#4E342E] flex items-center gap-2">
             <span>📈</span> Weekly Time Pattern
           </h2>
-          <p class="text-[11px] text-[#8D6E63]">Sun–Sat · Date (X) vs. Time of Day (Y)</p>
         </div>
         <span id="weekCountBadge" class="text-xs font-semibold text-[#5D4037] bg-[#F5EFE2] border border-[#DFD1B8] px-2 py-0.5 rounded-full">
           0 logs
@@ -117,7 +104,7 @@
         </button>
       </div>
 
-      <div class="relative h-64 w-full">
+      <div class="relative h-96 w-full">
         <canvas id="poopChart"></canvas>
       </div>
     </section>
@@ -139,12 +126,7 @@
       </div>
 
       <!-- Log Entries Container -->
-      <div id="logList" class="space-y-2.5">
-        <!-- Dynamically rendered or empty state -->
-        <div id="emptyState" class="text-center py-8 text-[#8D6E63] text-xs">
-          No logs recorded yet. Tap the widget button above to record your first visit!
-        </div>
-      </div>
+      <div id="logList" class="space-y-2.5"></div>
 
       <!-- Clear Data Trigger -->
       <div class="pt-3 border-t border-[#EFE6D5] flex justify-end">
@@ -158,6 +140,8 @@
     <footer class="bg-[#5D4037] border border-[#4E342E] rounded-2xl p-4 text-xs text-[#FAF6EE] leading-relaxed shadow-sm">
       <span class="font-bold">💡 Tip:</span> Use <strong>‹ Prev</strong> and <strong>Next ›</strong> on the chart to browse previous weeks, and tap <strong>📱 Download App</strong> above for instructions on saving it to your home screen.
     </footer>
+
+    <p class="text-center text-[10px] text-[#8D6E63]">v4.7</p>
 
   </div>
 
@@ -288,8 +272,8 @@
         if (appleIcon) appleIcon.href = iconUrl;
 
         const manifest = {
-          name: 'Poop Tracker',
-          short_name: 'Poop Log',
+          name: 'Poly Poop Tracker',
+          short_name: 'Poly Poop',
           description: '1-tap quick poop tracker and weekly pattern chart',
           start_url: '.',
           display: 'standalone',
@@ -400,13 +384,22 @@
       }, 2400);
     }
 
-    // Format decimal hour (e.g. 14 -> "2 PM")
+    // Return a small icon for morning, noon, evening, or night
+    function getTimeOfDayIcon(hour) {
+      const h = ((Math.floor(hour) % 24) + 24) % 24;
+      if (h >= 5 && h < 12) return '🌅';   // Morning
+      if (h >= 12 && h < 17) return '☀️';  // Noon / Afternoon
+      if (h >= 17 && h < 21) return '🌇';  // Evening
+      return '🌙';                         // Night
+    }
+
+    // Format decimal hour with time-of-day icon (e.g. 14 -> "☀️ 2 PM")
     function formatHourLabel(hourVal) {
-      if (hourVal === 24) return '12 AM';
+      if (hourVal === 24) return `${getTimeOfDayIcon(0)} 12 AM`;
       const h = Math.floor(hourVal) % 24;
       const period = h >= 12 ? 'PM' : 'AM';
       const displayHour = h % 12 === 0 ? 12 : h % 12;
-      return `${displayHour} ${period}`;
+      return `${getTimeOfDayIcon(h)} ${displayHour} ${period}`;
     }
 
     // Get the Sunday–Saturday week boundaries for a given weekOffset (0 = current week)
@@ -427,7 +420,7 @@
       const weekCountBadge = document.getElementById('weekCountBadge');
       const weekRangeLabel = document.getElementById('weekRangeLabel');
       const nextWeekBtn = document.getElementById('nextWeekBtn');
-      if (!canvas || typeof Chart === 'undefined') return;
+      if (!canvas) return;
 
       const { sunday, saturdayEnd } = getWeekBounds(weekOffset);
       const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -480,6 +473,8 @@
       if (weekCountBadge) {
         weekCountBadge.textContent = `${points.length} ${points.length === 1 ? 'log' : 'logs'}`;
       }
+
+      if (typeof Chart === 'undefined') return;
 
       // Recreate chart instance cleanly so newly logged/edited/deleted points always render immediately
       if (chartInstance) {
@@ -547,7 +542,8 @@
               reverse: true,
               grid: { color: '#EFE6D5' },
               ticks: {
-                stepSize: 6,
+                stepSize: 3,
+                autoSkip: false,
                 font: { size: 10, family: 'Inter' },
                 color: '#6D4C41',
                 callback: (val) => formatHourLabel(val)
@@ -592,13 +588,12 @@
     // Render the logs, quick stats, and chart
     function render() {
       const logList = document.getElementById('logList');
-      const emptyState = document.getElementById('emptyState');
       const todayCount = document.getElementById('todayCount');
       const thisWeekCount = document.getElementById('thisWeekCount');
       const lastLoggedTime = document.getElementById('lastLoggedTime');
       const totalCountBadge = document.getElementById('totalCountBadge');
 
-      if (!logList || !emptyState || !todayCount || !thisWeekCount || !lastLoggedTime || !totalCountBadge) return;
+      if (!logList || !todayCount || !thisWeekCount || !lastLoggedTime || !totalCountBadge) return;
 
       // Running total for Today
       const startOfToday = new Date();
@@ -624,7 +619,7 @@
 
       if (logs.length > 0) {
         const latest = new Date(logs[0].timestamp);
-        lastLoggedTime.textContent = latest.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' (' + getRelativeTime(logs[0].timestamp) + ')';
+        lastLoggedTime.textContent = getTimeOfDayIcon(latest.getHours()) + ' ' + latest.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' (' + getRelativeTime(logs[0].timestamp) + ')';
       } else {
         lastLoggedTime.textContent = 'None yet';
       }
@@ -632,13 +627,10 @@
       renderChart();
 
       if (logs.length === 0) {
-        logList.innerHTML = '';
-        logList.appendChild(emptyState);
-        emptyState.style.display = 'block';
+        logList.innerHTML = '<div class="text-center py-8 text-[#8D6E63] text-xs">No logs recorded yet. Tap the widget button above to record your first visit!</div>';
         return;
       }
 
-      emptyState.style.display = 'none';
       logList.innerHTML = '';
 
       logs.forEach(log => {
@@ -660,7 +652,7 @@
               <span class="text-xl">💩</span>
               <div>
                 <div class="text-xs font-semibold text-[#3E2723]">
-                  ${timeStr} <span class="text-[#8D6E63] font-normal">· ${dateStr}</span>
+                  <span class="mr-0.5">${getTimeOfDayIcon(itemDate.getHours())}</span>${timeStr} <span class="text-[#8D6E63] font-normal">· ${dateStr}</span>
                 </div>
                 <div class="text-[10px] text-[#6D4C41] font-medium">${relative}</div>
               </div>
