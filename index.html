@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,9 +17,10 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chewy&family=DynaPuff:wght@500;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #FAF6EE; color: #3E2723; }
+    body { font-family: 'Chewy', cursive; background-color: #FAF6EE; color: #3E2723; }
+    h1, h2, h3, .font-header { font-family: 'DynaPuff', cursive; }
     @keyframes pop {
       0% { transform: scale(0.95); }
       50% { transform: scale(1.05); }
@@ -31,13 +33,11 @@
   <div class="w-full max-w-md mx-auto space-y-6">
 
     <!-- App Header -->
-    <header class="flex items-center justify-between pt-2">
-      <div>
-        <h1 class="text-2xl font-bold tracking-tight text-[#3E2723] flex items-center gap-2">
-          <span>💩</span> Poly Poop Tracker
-        </h1>
-      </div>
-      <button id="openInstallGuideBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#5D4037] hover:bg-[#4E342E] text-[#FAF6EE] shadow-xs transition-colors cursor-pointer">
+    <header class="flex items-center justify-between gap-2 pt-2">
+      <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[#3E2723] flex items-center gap-1.5 whitespace-nowrap">
+        <span>💩</span> Poly Poop Tracker
+      </h1>
+      <button id="openInstallGuideBtn" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-sm font-bold bg-[#5D4037] hover:bg-[#4E342E] text-[#FAF6EE] shadow-xs transition-colors cursor-pointer whitespace-nowrap">
         <span>📱</span> Download App
       </button>
     </header>
@@ -47,7 +47,7 @@
       <div class="mt-1 mb-2">
         <button id="quickLogBtn" class="group relative w-32 h-32 rounded-3xl bg-gradient-to-b from-[#6D4C41] to-[#4E342E] hover:from-[#5D4037] hover:to-[#3E2723] active:scale-95 text-[#FAF6EE] shadow-lg shadow-[#3E2723]/20 transition-all duration-200 flex flex-col items-center justify-center cursor-pointer select-none focus:outline-none focus:ring-4 focus:ring-[#D7CCC8]">
           <span class="text-5xl transition-transform group-hover:scale-110 group-active:scale-90 select-none">💩</span>
-          <span class="mt-2 text-xs font-bold tracking-wide uppercase text-[#EFE6D5]">Tap to Log</span>
+          <span class="mt-2 text-xs font-bold tracking-wide uppercase text-[#EFE6D5] font-header">Tap to Log</span>
         </button>
       </div>
 
@@ -57,16 +57,16 @@
       <div class="w-full mt-5 pt-5 border-t border-[#EFE6D5] space-y-2.5">
         <div class="grid grid-cols-2 gap-3 w-full">
           <div class="bg-[#F5EFE2] rounded-2xl p-3 text-center">
-            <div class="text-[11px] font-medium text-[#6D4C41]">Today's Total</div>
+            <div class="text-xs font-bold text-[#6D4C41]">Today's Total</div>
             <div id="todayCount" class="text-2xl font-bold text-[#3E2723]">0</div>
           </div>
           <div class="bg-[#F5EFE2] rounded-2xl p-3 text-center">
-            <div class="text-[11px] font-medium text-[#6D4C41]">This Week's Total</div>
+            <div class="text-xs font-bold text-[#6D4C41]">This Week's Total</div>
             <div id="thisWeekCount" class="text-2xl font-bold text-[#3E2723]">0</div>
           </div>
         </div>
-        <div class="bg-[#F5EFE2] rounded-xl px-3 py-2 flex items-center justify-between text-xs">
-          <span class="text-[11px] font-medium text-[#6D4C41]">Last Recorded</span>
+        <div class="bg-[#F5EFE2] rounded-xl px-3 py-2 flex items-center justify-between text-sm">
+          <span class="text-xs font-bold text-[#6D4C41]">Last Recorded</span>
           <span id="lastLoggedTime" class="font-semibold text-[#3E2723] truncate">None yet</span>
         </div>
       </div>
@@ -86,20 +86,20 @@
             <span>📈</span> Weekly Time Pattern
           </h2>
         </div>
-        <span id="weekCountBadge" class="text-xs font-semibold text-[#5D4037] bg-[#F5EFE2] border border-[#DFD1B8] px-2 py-0.5 rounded-full">
+        <span id="weekCountBadge" class="text-sm font-bold text-[#5D4037] bg-[#F5EFE2] border border-[#DFD1B8] px-2.5 py-0.5 rounded-full whitespace-nowrap">
           0 logs
         </span>
       </div>
 
       <!-- Week Navigation Bar -->
       <div class="flex items-center justify-between bg-[#F5EFE2] rounded-2xl p-1.5 border border-[#E8DEC8]">
-        <button id="prevWeekBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-[#5D4037] hover:bg-[#FFFDF9] hover:text-[#3E2723] hover:shadow-xs transition-all cursor-pointer">
+        <button id="prevWeekBtn" type="button" class="px-3 py-1.5 rounded-xl text-sm font-bold text-[#5D4037] hover:bg-[#FFFDF9] hover:text-[#3E2723] hover:shadow-xs transition-all cursor-pointer">
           ‹ Prev
         </button>
-        <span id="weekRangeLabel" class="text-xs font-semibold text-[#3E2723]">
+        <span id="weekRangeLabel" class="text-sm font-bold text-[#3E2723]">
           This Week
         </span>
-        <button id="nextWeekBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-[#5D4037] hover:bg-[#FFFDF9] hover:text-[#3E2723] hover:shadow-xs transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:shadow-none">
+        <button id="nextWeekBtn" type="button" class="px-3 py-1.5 rounded-xl text-sm font-bold text-[#5D4037] hover:bg-[#FFFDF9] hover:text-[#3E2723] hover:shadow-xs transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:shadow-none">
           Next ›
         </button>
       </div>
@@ -116,10 +116,10 @@
           <span>📋</span> Recent Activity
         </h2>
         <div class="flex items-center gap-2">
-          <button id="exportCsvBtn" class="text-[11px] font-semibold text-[#5D4037] hover:text-[#3E2723] bg-[#F5EFE2] hover:bg-[#EFE6D5] px-2.5 py-1 rounded-full border border-[#DFD1B8] transition-colors cursor-pointer">
+          <button id="exportCsvBtn" class="text-xs font-bold text-[#5D4037] hover:text-[#3E2723] bg-[#F5EFE2] hover:bg-[#EFE6D5] px-2.5 py-1 rounded-full border border-[#DFD1B8] transition-colors cursor-pointer whitespace-nowrap">
             Export CSV
           </button>
-          <span id="totalCountBadge" class="text-xs font-semibold text-[#6D4C41] bg-[#F5EFE2] px-2 py-0.5 rounded-full">
+          <span id="totalCountBadge" class="text-sm font-bold text-[#5D4037] bg-[#F5EFE2] border border-[#DFD1B8] px-2.5 py-0.5 rounded-full whitespace-nowrap">
             0 logs
           </span>
         </div>
@@ -130,18 +130,18 @@
 
       <!-- Clear Data Trigger -->
       <div class="pt-3 border-t border-[#EFE6D5] flex justify-end">
-        <button id="clearAllBtn" class="text-[11px] text-[#8D6E63] hover:text-rose-700 transition-colors font-medium cursor-pointer">
+        <button id="clearAllBtn" class="text-xs font-bold text-[#8D6E63] hover:text-rose-700 transition-colors font-medium cursor-pointer">
           Reset all logs
         </button>
       </div>
     </section>
 
     <!-- Bottom Footer Bar -->
-    <footer class="bg-[#5D4037] border border-[#4E342E] rounded-2xl p-4 text-xs text-[#FAF6EE] leading-relaxed shadow-sm">
+    <footer class="bg-[#5D4037] border border-[#4E342E] rounded-2xl p-4 text-sm text-[#FAF6EE] leading-relaxed shadow-sm">
       <span class="font-bold">💡 Tip:</span> Use <strong>‹ Prev</strong> and <strong>Next ›</strong> on the chart to browse previous weeks, and tap <strong>📱 Download App</strong> above for instructions on saving it to your home screen.
     </footer>
 
-    <p class="text-center text-[10px] text-[#8D6E63]">v4.7</p>
+    <p class="text-center text-sm text-[#8D6E63]">v5.0</p>
 
   </div>
 
@@ -153,7 +153,7 @@
       <div class="flex items-center justify-between border-b border-[#EFE6D5] pb-3">
         <div>
           <h3 id="modalTitle" class="text-base font-bold text-[#3E2723]">Edit Log</h3>
-          <p id="modalSubtitle" class="text-xs text-[#8D6E63]">Adjust time or add a short note</p>
+          <p id="modalSubtitle" class="text-sm text-[#8D6E63]">Adjust time or add a short note</p>
         </div>
         <button id="closeModalBtn" class="w-8 h-8 rounded-full bg-[#F5EFE2] text-[#6D4C41] hover:text-[#3E2723] flex items-center justify-center text-sm font-semibold cursor-pointer">
           ✕
@@ -162,22 +162,22 @@
 
       <!-- Editable Date & Time -->
       <div class="space-y-1.5">
-        <label for="logTimeInput" class="block text-xs font-medium text-[#5D4037]">Date &amp; Time</label>
+        <label for="logTimeInput" class="block text-sm font-bold text-[#5D4037]">Date &amp; Time</label>
         <input type="datetime-local" id="logTimeInput" class="w-full text-sm px-3.5 py-2.5 border border-[#DFD1B8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#6D4C41] focus:border-[#6D4C41] bg-[#FAF6EE] text-[#3E2723]">
       </div>
 
       <!-- Freeform Short Note -->
       <div class="space-y-1.5">
-        <label for="logNotesInput" class="block text-xs font-medium text-[#5D4037]">Notes (optional)</label>
+        <label for="logNotesInput" class="block text-sm font-bold text-[#5D4037]">Notes (optional)</label>
         <input type="text" id="logNotesInput" maxlength="120" placeholder="e.g. morning coffee, felt great..." class="w-full text-sm px-3.5 py-2.5 border border-[#DFD1B8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#6D4C41] focus:border-[#6D4C41] bg-[#FAF6EE] text-[#3E2723] placeholder-[#A1887F]">
       </div>
 
       <!-- Actions -->
       <div class="pt-1 flex gap-2">
-        <button type="button" id="skipDetailsBtn" class="flex-1 py-2.5 rounded-xl border border-[#DFD1B8] text-xs font-semibold text-[#5D4037] hover:bg-[#F5EFE2] transition-colors cursor-pointer">
+        <button type="button" id="skipDetailsBtn" class="flex-1 py-2.5 rounded-xl border border-[#DFD1B8] text-sm font-bold text-[#5D4037] hover:bg-[#F5EFE2] transition-colors cursor-pointer">
           Done / Skip
         </button>
-        <button type="button" id="saveDetailsBtn" class="flex-1 py-2.5 rounded-xl bg-[#5D4037] hover:bg-[#4E342E] text-[#FAF6EE] text-xs font-semibold shadow-sm transition-colors cursor-pointer">
+        <button type="button" id="saveDetailsBtn" class="flex-1 py-2.5 rounded-xl bg-[#5D4037] hover:bg-[#4E342E] text-[#FAF6EE] text-sm font-bold shadow-sm transition-colors cursor-pointer">
           Save
         </button>
       </div>
@@ -191,13 +191,13 @@
       <div class="w-11 h-11 rounded-2xl bg-[#F5EFE2] text-2xl flex items-center justify-center mx-auto">🗑️</div>
       <div class="space-y-1">
         <h3 id="confirmTitle" class="text-base font-bold text-[#3E2723]">Delete Log?</h3>
-        <p id="confirmMessage" class="text-xs text-[#6D4C41] leading-relaxed">Are you sure you want to remove this entry?</p>
+        <p id="confirmMessage" class="text-sm text-[#6D4C41] leading-relaxed">Are you sure you want to remove this entry?</p>
       </div>
       <div class="flex gap-2 pt-1">
-        <button type="button" id="cancelConfirmBtn" class="flex-1 py-2.5 rounded-xl border border-[#DFD1B8] text-xs font-semibold text-[#5D4037] hover:bg-[#F5EFE2] transition-colors cursor-pointer">
+        <button type="button" id="cancelConfirmBtn" class="flex-1 py-2.5 rounded-xl border border-[#DFD1B8] text-sm font-bold text-[#5D4037] hover:bg-[#F5EFE2] transition-colors cursor-pointer">
           Cancel
         </button>
-        <button type="button" id="acceptConfirmBtn" class="flex-1 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer">
+        <button type="button" id="acceptConfirmBtn" class="flex-1 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-sm font-bold shadow-sm transition-colors cursor-pointer">
           Delete
         </button>
       </div>
@@ -212,7 +212,7 @@
           <div class="w-10 h-10 rounded-2xl bg-[#5D4037] flex items-center justify-center text-2xl shadow-sm">💩</div>
           <div>
             <h3 class="text-base font-bold text-[#3E2723]">Download App</h3>
-            <p class="text-xs text-[#8D6E63]">Add to your phone's home screen</p>
+            <p class="text-sm text-[#8D6E63]">Add to your phone's home screen</p>
           </div>
         </div>
         <button id="closeInstallModalBtn" class="w-8 h-8 rounded-full bg-[#F5EFE2] text-[#6D4C41] hover:text-[#3E2723] flex items-center justify-center text-sm font-semibold cursor-pointer">
@@ -220,7 +220,7 @@
         </button>
       </div>
 
-      <div class="space-y-3 text-xs text-[#5D4037] leading-relaxed">
+      <div class="space-y-3 text-sm text-[#5D4037] leading-relaxed">
         <div class="bg-[#F5EFE2] rounded-2xl p-3.5 border border-[#E8DEC8] space-y-1">
           <div class="font-bold text-[#3E2723]">🍎 iPhone / iPad (Safari)</div>
           <p>Open this page in Safari, tap the <strong>Share</strong> icon (square with an up arrow), and choose <strong>Add to Home Screen</strong>.</p>
@@ -232,7 +232,7 @@
         </div>
       </div>
 
-      <button type="button" id="doneInstallModalBtn" class="w-full py-2.5 rounded-xl bg-[#5D4037] hover:bg-[#4E342E] text-[#FAF6EE] text-xs font-semibold shadow-sm transition-colors cursor-pointer">
+      <button type="button" id="doneInstallModalBtn" class="w-full py-2.5 rounded-xl bg-[#5D4037] hover:bg-[#4E342E] text-[#FAF6EE] text-sm font-bold shadow-sm transition-colors cursor-pointer">
         Got it
       </button>
     </div>
@@ -384,13 +384,15 @@
       }, 2400);
     }
 
-    // Return a small icon for morning, noon, evening, or night
+    // Return a small icon for midnight, late night, morning, noon, evening, or night
     function getTimeOfDayIcon(hour) {
       const h = ((Math.floor(hour) % 24) + 24) % 24;
+      if (h === 0) return '🌙';            // Midnight (12 AM)
+      if (h < 5) return '🌚';              // Late Night (1 AM – 4:59 AM, incl. 3 AM)
       if (h >= 5 && h < 12) return '🌅';   // Morning
       if (h >= 12 && h < 17) return '☀️';  // Noon / Afternoon
       if (h >= 17 && h < 21) return '🌇';  // Evening
-      return '🌙';                         // Night
+      return '🌃';                         // Night (9 PM – 11:59 PM)
     }
 
     // Format decimal hour with time-of-day icon (e.g. 14 -> "☀️ 2 PM")
@@ -531,7 +533,7 @@
               ticks: {
                 autoSkip: false,
                 maxRotation: 0,
-                font: { size: 10, family: 'Inter', weight: '500' },
+                font: { size: 12, family: 'Chewy', weight: '400' },
                 color: '#6D4C41',
                 callback: (val) => (Number.isInteger(val) && dayLabels[val] ? dayLabels[val] : '')
               }
@@ -544,7 +546,7 @@
               ticks: {
                 stepSize: 3,
                 autoSkip: false,
-                font: { size: 10, family: 'Inter' },
+                font: { size: 12, family: 'Chewy', weight: '400' },
                 color: '#6D4C41',
                 callback: (val) => formatHourLabel(val)
               }
@@ -627,7 +629,7 @@
       renderChart();
 
       if (logs.length === 0) {
-        logList.innerHTML = '<div class="text-center py-8 text-[#8D6E63] text-xs">No logs recorded yet. Tap the widget button above to record your first visit!</div>';
+        logList.innerHTML = '<div class="text-center py-8 text-[#8D6E63] text-sm">No logs recorded yet. Tap the widget button above to record your first visit!</div>';
         return;
       }
 
@@ -641,7 +643,7 @@
 
         const hasNote = log.notes && log.notes.trim() !== '';
         const noteHtml = hasNote
-          ? `<div class="mt-2 pt-2 border-t border-[#E8DEC8] text-xs text-[#5D4037] italic">“${escapeHtml(log.notes.trim())}”</div>`
+          ? `<div class="mt-2 pt-2 border-t border-[#E8DEC8] text-sm text-[#5D4037] italic">“${escapeHtml(log.notes.trim())}”</div>`
           : '';
 
         const row = document.createElement('div');
@@ -651,14 +653,14 @@
             <div class="flex items-center gap-3">
               <span class="text-xl">💩</span>
               <div>
-                <div class="text-xs font-semibold text-[#3E2723]">
+                <div class="text-sm font-bold text-[#3E2723]">
                   <span class="mr-0.5">${getTimeOfDayIcon(itemDate.getHours())}</span>${timeStr} <span class="text-[#8D6E63] font-normal">· ${dateStr}</span>
                 </div>
-                <div class="text-[10px] text-[#6D4C41] font-medium">${relative}</div>
+                <div class="text-xs text-[#6D4C41] font-bold">${relative}</div>
               </div>
             </div>
             <div class="flex items-center gap-1">
-              <button data-id="${log.id}" class="edit-btn text-xs text-[#6D4C41] hover:text-[#3E2723] px-2 py-1 rounded-lg transition-colors cursor-pointer font-medium" title="Edit time or note">
+              <button data-id="${log.id}" class="edit-btn text-sm text-[#6D4C41] hover:text-[#3E2723] px-2 py-1 rounded-lg transition-colors cursor-pointer font-medium" title="Edit time or note">
                 Edit
               </button>
               <button data-id="${log.id}" class="delete-btn text-xs text-[#A1887F] hover:text-rose-700 p-1.5 rounded-lg transition-colors cursor-pointer" title="Delete entry">
