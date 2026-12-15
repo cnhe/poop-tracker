@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poop Tracker - Home Screen Widget</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Poop Tracker">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#d97706">
+  <link id="appFavicon" rel="icon" type="image/png" href="">
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="">
+  <link id="webManifestLink" rel="manifest" href="">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    @keyframes pop {
+      0% { transform: scale(0.95); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop { animation: pop 0.25s ease-out; }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.left-4{left:1rem}.top-3{top:0.75rem}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:0.5rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-32{height:8rem}.h-64{height:16rem}.h-8{height:2rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-32{width:8rem}.w-8{width:2rem}.w-full{width:100%}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.rounded-t-3xl{border-top-left-radius:1.5rem;border-top-right-radius:1.5rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-100\/80{border-color:rgb(254 243 199 / 0.8)}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-200\/70{border-color:rgb(253 230 138 / 0.7)}.border-amber-200\/80{border-color:rgb(253 230 138 / 0.8)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.bg-amber-50\/50{background-color:rgb(255 251 235 / 0.5)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-100\/70{background-color:rgb(254 243 199 / 0.7)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-200\/70{background-color:rgb(226 232 240 / 0.7)}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/40{background-color:rgb(15 23 42 / 0.4)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-amber-600{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.p-4{padding:1rem}.p-0{padding:0px}.p-1\.5{padding:0.375rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-16{padding-bottom:4rem}.pb-1{padding-bottom:0.25rem}.pb-3{padding-bottom:0.75rem}.pt-0\.5{padding-top:0.125rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-5{padding-top:1.25rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-amber-800\/80{color:rgb(146 64 14 / 0.8)}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-amber-950{--tw-text-opacity:1;color:rgb(69 26 3 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-amber-600\/25{--tw-shadow-color:rgb(217 119 6 / 0.25);--tw-shadow:var(--tw-shadow-colored)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-200:hover{--tw-bg-opacity:1;background-color:rgb(253 230 138 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-700:hover{--tw-bg-opacity:1;background-color:rgb(180 83 9 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:from-amber-600:hover{--tw-gradient-from:#d97706 var(--tw-gradient-from-position);--tw-gradient-to:rgb(217 119 6 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-amber-700:hover{--tw-gradient-to:#b45309 var(--tw-gradient-to-position)}.hover\:text-amber-800:hover{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.hover\:text-amber-900:hover{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.hover\:text-rose-500:hover{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.focus\:border-amber-500:focus{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-4:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-amber-300:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(252 211 77 / var(--tw-ring-opacity, 1))}.focus\:ring-amber-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(245 158 11 / var(--tw-ring-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-40:disabled{opacity:0.4}.disabled\:hover\:bg-transparent:hover:disabled{background-color:transparent}.disabled\:hover\:shadow-none:hover:disabled{--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:active .group-active\:scale-90{--tw-scale-x:.9;--tw-scale-y:.9;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:1.5rem}.sm\:p-6{padding:1.5rem}.sm\:p-4{padding:1rem}}</style></head>
+<body class="bg-amber-50/50 min-h-screen text-slate-800 flex flex-col items-center p-4 sm:p-6 pb-16">
+  <div class="w-full max-w-md mx-auto space-y-6">
+
+    <!-- App Header -->
+    <header class="flex items-center justify-between pt-2">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight text-amber-950 flex items-center gap-2">
+          <span>💩</span> Poop Tracker
+        </h1>
+        <p class="text-xs text-amber-800/80 font-medium">Quick Tap Widget &amp; Pattern Log</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="openInstallGuideBtn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white shadow-xs transition-colors cursor-pointer">
+          <span>📱</span> Pin App
+        </button>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+          v4.1
+        </span>
+      </div>
+    </header>
+
+    <!-- Interactive Widget Card (Simulating Home Screen Tap Target) -->
+    <section class="bg-white rounded-3xl p-6 shadow-sm border border-amber-100/80 flex flex-col items-center text-center relative overflow-hidden">
+      <div class="absolute top-3 left-4 text-[10px] font-bold tracking-wider uppercase text-amber-600 bg-amber-50 px-2 py-0.5 rounded-md">
+        Home Screen Widget Preview
+      </div>
+
+      <div class="mt-4 mb-2">
+        <button id="quickLogBtn" class="group relative w-32 h-32 rounded-3xl bg-gradient-to-b from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 active:scale-95 text-white shadow-lg shadow-amber-600/25 transition-all duration-200 flex flex-col items-center justify-center cursor-pointer select-none focus:outline-none focus:ring-4 focus:ring-amber-300">
+          <span class="text-5xl transition-transform group-hover:scale-110 group-active:scale-90 select-none">💩</span>
+          <span class="mt-2 text-xs font-bold tracking-wide uppercase text-amber-100">Tap to Log</span>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-500 mt-2">
+        Instant 1-tap logging, with an optional time edit &amp; short note.
+      </p>
+
+      <!-- Running Totals (Day & Week) + Last Recorded -->
+      <div class="w-full mt-5 pt-5 border-t border-slate-100 space-y-2.5">
+        <div class="grid grid-cols-2 gap-3 w-full">
+          <div class="bg-slate-50 rounded-2xl p-3 text-center">
+            <div class="text-[11px] font-medium text-slate-500">Today's Total</div>
+            <div id="todayCount" class="text-2xl font-bold text-amber-950">0</div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-3 text-center">
+            <div class="text-[11px] font-medium text-slate-500">This Week's Total</div>
+            <div id="thisWeekCount" class="text-2xl font-bold text-amber-950">0</div>
+          </div>
+        </div>
+        <div class="bg-slate-50 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+          <span class="text-[11px] font-medium text-slate-500">Last Recorded</span>
+          <span id="lastLoggedTime" class="font-semibold text-slate-700 truncate">None yet</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback Toast Notification -->
+    <div id="toast" class="hidden transform transition-all duration-300 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg text-center flex items-center justify-center gap-2">
+      <span class="text-emerald-400">✓</span>
+      <span id="toastMessage">Logged successfully!</span>
+    </div>
+
+    <!-- Weekly Dot Point Chart Section -->
+    <section class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
+            <span>📈</span> Weekly Time Pattern
+          </h2>
+          <p class="text-[11px] text-slate-400">Sun–Sat · Date (X) vs. Time of Day (Y)</p>
+        </div>
+        <span id="weekCountBadge" class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200/70 px-2 py-0.5 rounded-full">0 logs</span>
+      </div>
+
+      <!-- Week Navigation Bar -->
+      <div class="flex items-center justify-between bg-slate-50 rounded-2xl p-1.5 border border-slate-100">
+        <button id="prevWeekBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white hover:text-amber-800 hover:shadow-xs transition-all cursor-pointer">
+          ‹ Prev
+        </button>
+        <span id="weekRangeLabel" class="text-xs font-semibold text-slate-700">This Week · Dec 13 – Dec 19</span>
+        <button id="nextWeekBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white hover:text-amber-800 hover:shadow-xs transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:shadow-none" disabled="">
+          Next ›
+        </button>
+      </div>
+
+      <div class="relative h-64 w-full">
+        <canvas id="poopChart"></canvas>
+      </div>
+    </section>
+
+    <!-- History / Log Section -->
+    <section class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-3">
+      <div class="flex items-center justify-between pb-1">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
+          <span>📋</span> Recent Activity
+        </h2>
+        <div class="flex items-center gap-2">
+          <button id="exportCsvBtn" class="text-[11px] font-semibold text-amber-700 hover:text-amber-900 bg-amber-50 hover:bg-amber-100 px-2.5 py-1 rounded-full border border-amber-200/80 transition-colors cursor-pointer">
+            Export CSV
+          </button>
+          <span id="totalCountBadge" class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">0 logs</span>
+        </div>
+      </div>
+
+      <!-- Log Entries Container -->
+      <div id="logList" class="space-y-2.5"><div id="emptyState" class="text-center py-8 text-slate-400 text-xs" style="display: block;">
+          No logs recorded yet. Tap the widget button above to record your first visit!
+        </div></div>
+
+      <!-- Clear Data Trigger -->
+      <div class="pt-3 border-t border-slate-100 flex justify-end">
+        <button id="clearAllBtn" class="text-[11px] text-slate-400 hover:text-rose-500 transition-colors font-medium cursor-pointer">
+          Reset all logs
+        </button>
+      </div>
+    </section>
+
+    <!-- Explanation Card -->
+    <div class="bg-amber-100/70 border border-amber-200/80 rounded-2xl p-4 text-xs text-amber-900 leading-relaxed">
+      <span class="font-bold">💡 Tip:</span> Use <strong>‹ Prev</strong> and <strong>Next ›</strong> on the chart to browse previous weeks, and check your live running totals for <strong>Today</strong> and <strong>This Week</strong> right under the widget button.
+    </div>
+
+  </div>
+
+  <!-- Modal / Bottom Sheet for Optional Time Edit & Short Note -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/40 backdrop-blur-xs p-0 sm:p-4 transition-opacity">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-4">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 id="modalTitle" class="text-base font-bold text-slate-800">Edit Log</h3>
+          <p id="modalSubtitle" class="text-xs text-slate-400">Adjust time or add a short note</p>
+        </div>
+        <button id="closeModalBtn" class="w-8 h-8 rounded-full bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-sm font-semibold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Editable Date & Time -->
+      <div class="space-y-1.5">
+        <label for="logTimeInput" class="block text-xs font-medium text-slate-600">Date &amp; Time</label>
+        <input type="datetime-local" id="logTimeInput" class="w-full text-sm px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 bg-white text-slate-800">
+      </div>
+
+      <!-- Freeform Short Note -->
+      <div class="space-y-1.5">
+        <label for="logNotesInput" class="block text-xs font-medium text-slate-600">Notes (optional)</label>
+        <input type="text" id="logNotesInput" maxlength="120" placeholder="e.g. morning coffee, felt great..." class="w-full text-sm px-3.5 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+      </div>
+
+      <!-- Actions -->
+      <div class="pt-1 flex gap-2">
+        <button type="button" id="skipDetailsBtn" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-colors cursor-pointer">
+          Done / Skip
+        </button>
+        <button type="button" id="saveDetailsBtn" class="flex-1 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer">
+          Save
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal for Home Screen Installation Guide -->
+  <div id="installModal" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-900/40 backdrop-blur-xs p-0 sm:p-4 transition-opacity hidden">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-amber-500 flex items-center justify-center text-2xl shadow-sm">💩</div>
+          <div>
+            <h3 class="text-base font-bold text-slate-800">Add to Home Screen</h3>
+            <p class="text-xs text-slate-400">Launch like a standalone widget</p>
+          </div>
+        </div>
+        <button id="closeInstallModalBtn" class="w-8 h-8 rounded-full bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center text-sm font-semibold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
+        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-100 space-y-2">
+          <div class="font-bold text-slate-800">1. Save &amp; host the file</div>
+          <p>Save this HTML file and drop it onto a free host like <strong>Netlify Drop</strong> or <strong>GitHub Pages</strong> so it has a real web link. (If your preview blocks downloads, use <strong>Copy HTML</strong> and save it as <code class="bg-slate-200/70 px-1 rounded">poop_tracker.html</code>.)</p>
+          <div class="flex flex-wrap gap-2 pt-0.5">
+            <button type="button" id="downloadHtmlBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold transition-colors cursor-pointer">
+              ⬇ Download HTML
+            </button>
+            <button type="button" id="copyHtmlBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-semibold transition-colors cursor-pointer">
+              📋 Copy HTML
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-100 space-y-1">
+          <div class="font-bold text-slate-800">2. Pin on iPhone (Safari)</div>
+          <p>Open the link in Safari, tap the <strong>Share</strong> icon (square with an up arrow), and choose <strong>Add to Home Screen</strong>.</p>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-100 space-y-1">
+          <div class="font-bold text-slate-800">3. Pin on Android (Chrome)</div>
+          <p>Open the link in Chrome, tap the <strong>⋮</strong> menu in the top right, and select <strong>Add to Home screen</strong> or <strong>Install app</strong>.</p>
+        </div>
+      </div>
+
+      <button type="button" id="doneInstallModalBtn" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer">
+        Got it
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // App State Management using localStorage
+    const STORAGE_KEY = 'poop_tracker_logs_v2';
+    let logs = [];
+    let activeEditingLogId = null;
+    let chartInstance = null;
+    let weekOffset = 0; // 0 = current Sun-Sat week, -1 = last week, etc.
+
+    // Generate inline PNG app icon + Web App Manifest for Home Screen installation
+    function setupPwaAssets() {
+      try {
+        const iconCanvas = document.createElement('canvas');
+        iconCanvas.width = 192;
+        iconCanvas.height = 192;
+        const ctx = iconCanvas.getContext('2d');
+
+        ctx.fillStyle = '#d97706';
+        ctx.beginPath();
+        ctx.roundRect(0, 0, 192, 192, 42);
+        ctx.fill();
+
+        ctx.font = '112px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('💩', 96, 102);
+
+        const iconUrl = iconCanvas.toDataURL('image/png');
+        const favicon = document.getElementById('appFavicon');
+        const appleIcon = document.getElementById('appleTouchIcon');
+        if (favicon) favicon.href = iconUrl;
+        if (appleIcon) appleIcon.href = iconUrl;
+
+        const manifest = {
+          name: 'Poop Tracker',
+          short_name: 'Poop Log',
+          description: '1-tap quick poop tracker and weekly pattern chart',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#fffbeb',
+          theme_color: '#d97706',
+          icons: [{ src: iconUrl, sizes: '192x192', type: 'image/png' }]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestLink = document.getElementById('webManifestLink');
+        if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+      } catch (e) {
+        console.warn('Could not initialize PWA assets:', e);
+      }
+    }
+
+    // Create an offscreen canvas rendering the poop emoji for Chart.js pointStyle
+    function createEmojiPointCanvas(emoji, size) {
+      const c = document.createElement('canvas');
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext('2d');
+      ctx.font = `${Math.floor(size * 0.8)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(emoji, size / 2, size / 2 + 1);
+      return c;
+    }
+
+    // Safely load existing logs from localStorage
+    function loadLogs() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('poop_tracker_logs_v1');
+        if (stored) {
+          logs = JSON.parse(stored);
+          sortLogs();
+        } else {
+          logs = [];
+        }
+      } catch (e) {
+        console.warn('Could not access localStorage:', e);
+        logs = [];
+      }
+    }
+
+    // Keep logs sorted newest-first
+    function sortLogs() {
+      logs.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+    }
+
+    // Safely save logs to localStorage
+    function saveLogs() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+      } catch (e) {
+        console.warn('Could not save to localStorage:', e);
+      }
+    }
+
+    // Convert ISO timestamp to YYYY-MM-DDTHH:MM for <input type="datetime-local">
+    function toLocalDatetimeValue(isoString) {
+      const d = new Date(isoString);
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    // Format human-readable relative time
+    function getRelativeTime(timestamp) {
+      const now = new Date();
+      const past = new Date(timestamp);
+      const diffInMinutes = Math.floor((now - past) / (1000 * 60));
+
+      if (diffInMinutes < 0) return 'Scheduled';
+      if (diffInMinutes < 1) return 'Just now';
+      if (diffInMinutes === 1) return '1 min ago';
+      if (diffInMinutes < 60) return `${diffInMinutes} mins ago`;
+
+      const diffInHours = Math.floor(diffInMinutes / 60);
+      if (diffInHours === 1) return '1 hour ago';
+      if (diffInHours < 24) return `${diffInHours} hours ago`;
+
+      const diffInDays = Math.floor(diffInHours / 24);
+      if (diffInDays === 1) return 'Yesterday';
+      return `${diffInDays} days ago`;
+    }
+
+    // Escape HTML to prevent XSS in notes
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Show quick toast notification
+    let toastTimeout;
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      const message = document.getElementById('toastMessage');
+      if (!toast || !message) return;
+
+      message.textContent = text;
+      toast.classList.remove('hidden');
+      toast.classList.add('animate-pop');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('animate-pop');
+      }, 2400);
+    }
+
+    // Format decimal hour (e.g. 14 -> "2 PM")
+    function formatHourLabel(hourVal) {
+      if (hourVal === 24) return '12 AM';
+      const h = Math.floor(hourVal) % 24;
+      const period = h >= 12 ? 'PM' : 'AM';
+      const displayHour = h % 12 === 0 ? 12 : h % 12;
+      return `${displayHour} ${period}`;
+    }
+
+    // Get the Sunday–Saturday week boundaries for a given weekOffset (0 = current week)
+    function getWeekBounds(offset) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const sunday = new Date(today);
+      sunday.setDate(today.getDate() - today.getDay() + offset * 7);
+      const saturdayEnd = new Date(sunday);
+      saturdayEnd.setDate(sunday.getDate() + 6);
+      saturdayEnd.setHours(23, 59, 59, 999);
+      return { sunday, saturdayEnd };
+    }
+
+    // Build and update the Sunday–Saturday scatter (dot point) chart for weekOffset
+    function renderChart() {
+      const canvas = document.getElementById('poopChart');
+      const weekCountBadge = document.getElementById('weekCountBadge');
+      const weekRangeLabel = document.getElementById('weekRangeLabel');
+      const nextWeekBtn = document.getElementById('nextWeekBtn');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const { sunday, saturdayEnd } = getWeekBounds(weekOffset);
+      const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const dayLabels = [];
+      const dayKeys = [];
+
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(sunday);
+        d.setDate(sunday.getDate() + i);
+        const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+        dayKeys.push(key);
+        const md = `${d.getMonth() + 1}/${d.getDate()}`;
+        dayLabels.push([dayNames[i], md]);
+      }
+
+      if (weekRangeLabel) {
+        const startStr = sunday.toLocaleDateString([], { month: 'short', day: 'numeric' });
+        const endStr = saturdayEnd.toLocaleDateString([], { month: 'short', day: 'numeric' });
+        if (weekOffset === 0) {
+          weekRangeLabel.textContent = `This Week · ${startStr} – ${endStr}`;
+        } else if (weekOffset === -1) {
+          weekRangeLabel.textContent = `Last Week · ${startStr} – ${endStr}`;
+        } else {
+          weekRangeLabel.textContent = `${startStr} – ${endStr}`;
+        }
+      }
+
+      if (nextWeekBtn) {
+        nextWeekBtn.disabled = weekOffset >= 0;
+      }
+
+      // Map logs into scatter points { x: dayIndex (0=Sun..6=Sat), y: decimalHour, ... }
+      const points = [];
+      logs.forEach(log => {
+        const d = new Date(log.timestamp);
+        const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+        const dayIndex = dayKeys.indexOf(key);
+        if (dayIndex !== -1) {
+          const decimalHour = d.getHours() + d.getMinutes() / 60;
+          points.push({
+            x: dayIndex,
+            y: decimalHour,
+            dateLabel: d.toLocaleDateString([], { weekday: 'short', month: 'numeric', day: 'numeric' }),
+            timeLabel: d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }),
+            note: log.notes ? log.notes.trim() : ''
+          });
+        }
+      });
+
+      if (weekCountBadge) {
+        weekCountBadge.textContent = `${points.length} ${points.length === 1 ? 'log' : 'logs'}`;
+      }
+
+      if (chartInstance) {
+        chartInstance.data.datasets[0].data = points;
+        chartInstance.options.scales.x.ticks.callback = (val) => {
+          return Number.isInteger(val) && dayLabels[val] ? dayLabels[val] : '';
+        };
+        chartInstance.update();
+        return;
+      }
+
+      const poopPoint = createEmojiPointCanvas('💩', 22);
+
+      chartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'scatter',
+        data: {
+          datasets: [{
+            label: 'Poop Log',
+            data: points,
+            pointStyle: poopPoint,
+            pointRadius: 10,
+            pointHoverRadius: 13,
+            borderWidth: 0,
+            backgroundColor: 'transparent'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              padding: 10,
+              cornerRadius: 10,
+              callbacks: {
+                label: (ctx) => {
+                  const p = ctx.raw;
+                  const lines = [`${p.dateLabel} at ${p.timeLabel}`];
+                  if (p.note) lines.push(`Note: "${p.note}"`);
+                  return lines;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              type: 'linear',
+              min: -0.5,
+              max: 6.5,
+              grid: { color: '#f1f5f9' },
+              afterBuildTicks: (axis) => {
+                axis.ticks = [0, 1, 2, 3, 4, 5, 6].map(v => ({ value: v }));
+              },
+              ticks: {
+                autoSkip: false,
+                maxRotation: 0,
+                font: { size: 10, family: 'Inter', weight: '500' },
+                color: '#64748b',
+                callback: (val) => (Number.isInteger(val) && dayLabels[val] ? dayLabels[val] : '')
+              }
+            },
+            y: {
+              min: 0,
+              max: 24,
+              reverse: true,
+              grid: { color: '#f1f5f9' },
+              ticks: {
+                stepSize: 6,
+                font: { size: 10, family: 'Inter' },
+                color: '#64748b',
+                callback: (val) => formatHourLabel(val)
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Export logs to CSV
+    function exportCsv() {
+      if (logs.length === 0) {
+        showToast('No logs to export yet');
+        return;
+      }
+
+      const headers = ['Date', 'Time', 'Notes'];
+      const rows = logs.map(log => {
+        const d = new Date(log.timestamp);
+        const dateStr = d.toLocaleDateString('en-CA'); // YYYY-MM-DD
+        const timeStr = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+        const safeNote = `"${(log.notes || '').replace(/"/g, '""')}"`;
+        return [dateStr, timeStr, safeNote].join(',');
+      });
+
+      const csvContent = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', `poop_tracker_${new Date().toLocaleDateString('en-CA')}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast('CSV exported!');
+    }
+
+    // Serialize a clean copy of the standalone HTML app
+    function getCleanHtmlSource() {
+      const clone = document.documentElement.cloneNode(true);
+      const modal1 = clone.querySelector('#detailModal');
+      const modal2 = clone.querySelector('#installModal');
+      const toast = clone.querySelector('#toast');
+      if (modal1) modal1.classList.add('hidden');
+      if (modal2) modal2.classList.add('hidden');
+      if (toast) toast.classList.add('hidden');
+
+      const favicon = clone.querySelector('#appFavicon');
+      const appleIcon = clone.querySelector('#appleTouchIcon');
+      const manifest = clone.querySelector('#webManifestLink');
+      if (favicon) favicon.setAttribute('href', '');
+      if (appleIcon) appleIcon.setAttribute('href', '');
+      if (manifest) manifest.setAttribute('href', '');
+
+      const canvas = clone.querySelector('#poopChart');
+      if (canvas) {
+        canvas.removeAttribute('style');
+        canvas.removeAttribute('width');
+        canvas.removeAttribute('height');
+      }
+
+      return '<!DOCTYPE html>\n' + clone.outerHTML;
+    }
+
+    // Download the standalone HTML app file
+    function downloadHtmlApp() {
+      try {
+        const htmlContent = getCleanHtmlSource();
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'poop_tracker.html';
+        link.rel = 'noopener';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        showToast('Download started (or use Copy HTML)');
+      } catch (e) {
+        showToast('Download blocked by preview — tap Copy HTML!');
+      }
+    }
+
+    // Copy the standalone HTML source to clipboard
+    function copyHtmlApp() {
+      const htmlContent = getCleanHtmlSource();
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = htmlContent;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('HTML copied! Paste into poop_tracker.html');
+        } catch (err) {
+          showToast('Could not copy automatically');
+        }
+        document.body.removeChild(ta);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(htmlContent).then(() => {
+          showToast('HTML copied! Paste into poop_tracker.html');
+        }).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    // Render the logs, quick stats, and chart
+    function render() {
+      const logList = document.getElementById('logList');
+      const emptyState = document.getElementById('emptyState');
+      const todayCount = document.getElementById('todayCount');
+      const thisWeekCount = document.getElementById('thisWeekCount');
+      const lastLoggedTime = document.getElementById('lastLoggedTime');
+      const totalCountBadge = document.getElementById('totalCountBadge');
+
+      if (!logList || !emptyState || !todayCount || !thisWeekCount || !lastLoggedTime || !totalCountBadge) return;
+
+      // Running total for Today
+      const startOfToday = new Date();
+      startOfToday.setHours(0, 0, 0, 0);
+      const endOfToday = new Date();
+      endOfToday.setHours(23, 59, 59, 999);
+
+      const todayLogs = logs.filter(item => {
+        const d = new Date(item.timestamp);
+        return d >= startOfToday && d <= endOfToday;
+      });
+      todayCount.textContent = todayLogs.length.toString();
+
+      // Running total for This Week (Sun–Sat)
+      const { sunday: thisWeekStart, saturdayEnd: thisWeekEnd } = getWeekBounds(0);
+      const thisWeekLogs = logs.filter(item => {
+        const d = new Date(item.timestamp);
+        return d >= thisWeekStart && d <= thisWeekEnd;
+      });
+      thisWeekCount.textContent = thisWeekLogs.length.toString();
+
+      totalCountBadge.textContent = `${logs.length} ${logs.length === 1 ? 'log' : 'logs'}`;
+
+      if (logs.length > 0) {
+        const latest = new Date(logs[0].timestamp);
+        lastLoggedTime.textContent = latest.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ' (' + getRelativeTime(logs[0].timestamp) + ')';
+      } else {
+        lastLoggedTime.textContent = 'None yet';
+      }
+
+      renderChart();
+
+      if (logs.length === 0) {
+        logList.innerHTML = '';
+        logList.appendChild(emptyState);
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      emptyState.style.display = 'none';
+      logList.innerHTML = '';
+
+      logs.forEach(log => {
+        const itemDate = new Date(log.timestamp);
+        const timeStr = itemDate.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+        const dateStr = itemDate.toLocaleDateString([], { month: 'short', day: 'numeric' });
+        const relative = getRelativeTime(log.timestamp);
+
+        const hasNote = log.notes && log.notes.trim() !== '';
+        const noteHtml = hasNote
+          ? `<div class="mt-2 pt-2 border-t border-slate-200/60 text-xs text-slate-600 italic">“${escapeHtml(log.notes.trim())}”</div>`
+          : '';
+
+        const row = document.createElement('div');
+        row.className = 'group relative flex flex-col p-3 rounded-2xl bg-slate-50 hover:bg-amber-50/50 transition-colors border border-slate-100';
+        row.innerHTML = `
+          <div class="flex items-center justify-between w-full">
+            <div class="flex items-center gap-3">
+              <span class="text-xl">💩</span>
+              <div>
+                <div class="text-xs font-semibold text-slate-800">
+                  ${timeStr} <span class="text-slate-400 font-normal">· ${dateStr}</span>
+                </div>
+                <div class="text-[10px] text-amber-700 font-medium">${relative}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1">
+              <button data-id="${log.id}" class="edit-btn text-xs text-slate-400 hover:text-amber-700 px-2 py-1 rounded-lg transition-colors cursor-pointer font-medium" title="Edit time or note">
+                Edit
+              </button>
+              <button data-id="${log.id}" class="delete-btn text-xs text-slate-300 hover:text-rose-500 p-1.5 rounded-lg transition-colors cursor-pointer" title="Delete entry">
+                ✕
+              </button>
+            </div>
+          </div>
+          ${noteHtml}
+        `;
+        logList.appendChild(row);
+      });
+
+      // Attach delete listeners
+      const deleteButtons = logList.querySelectorAll('.delete-btn');
+      deleteButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = e.currentTarget.getAttribute('data-id');
+          deleteLog(id);
+        });
+      });
+
+      // Attach edit listeners
+      const editButtons = logList.querySelectorAll('.edit-btn');
+      editButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = e.currentTarget.getAttribute('data-id');
+          openEditModal(id);
+        });
+      });
+    }
+
+    // Modal Control
+    function openModalForLog(id, isNew = false) {
+      activeEditingLogId = id;
+      const modal = document.getElementById('detailModal');
+      const title = document.getElementById('modalTitle');
+      const subtitle = document.getElementById('modalSubtitle');
+      const timeInput = document.getElementById('logTimeInput');
+      const notesInput = document.getElementById('logNotesInput');
+
+      const log = logs.find(l => l.id === id);
+      if (!log || !modal || !title || !subtitle || !timeInput || !notesInput) return;
+
+      title.textContent = isNew ? 'Logged! Edit Time or Add Note?' : 'Edit Log';
+      subtitle.textContent = isNew ? 'Optional · Adjust time or jot a note' : 'Update date, time, or note';
+      timeInput.value = toLocalDatetimeValue(log.timestamp);
+      notesInput.value = log.notes || '';
+
+      modal.classList.remove('hidden');
+      setTimeout(() => notesInput.focus(), 50);
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detailModal');
+      if (modal) modal.classList.add('hidden');
+      activeEditingLogId = null;
+    }
+
+    function openInstallModal() {
+      const modal = document.getElementById('installModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeInstallModal() {
+      const modal = document.getElementById('installModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function saveActiveLogDetails() {
+      if (!activeEditingLogId) return;
+      const log = logs.find(l => l.id === activeEditingLogId);
+      if (!log) return;
+
+      const timeInput = document.getElementById('logTimeInput');
+      const notesInput = document.getElementById('logNotesInput');
+
+      if (timeInput && timeInput.value) {
+        const parsed = new Date(timeInput.value);
+        if (!isNaN(parsed.getTime())) {
+          log.timestamp = parsed.toISOString();
+        }
+      }
+
+      log.notes = notesInput ? notesInput.value.trim() : '';
+
+      sortLogs();
+      saveLogs();
+      render();
+      closeModal();
+      showToast('Log updated!');
+    }
+
+    function openEditModal(id) {
+      openModalForLog(id, false);
+    }
+
+    // Add a new log entry
+    function addLog() {
+      const now = new Date();
+      const newLog = {
+        id: 'log_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6),
+        timestamp: now.toISOString(),
+        notes: ''
+      };
+
+      logs.unshift(newLog); // Put newest at the top
+      saveLogs();
+      render();
+
+      const timeFormatted = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      showToast(`Logged at ${timeFormatted}!`);
+
+      // Open edit sheet right away
+      setTimeout(() => {
+        openModalForLog(newLog.id, true);
+      }, 300);
+    }
+
+    // Delete an entry
+    function deleteLog(id) {
+      logs = logs.filter(log => log.id !== id);
+      saveLogs();
+      render();
+      showToast('Log removed');
+    }
+
+    // Reset all logs
+    function clearAll() {
+      if (logs.length === 0) return;
+      logs = [];
+      saveLogs();
+      render();
+      showToast('All logs reset');
+    }
+
+    // Initialize Event Listeners
+    document.addEventListener('DOMContentLoaded', () => {
+      setupPwaAssets();
+      loadLogs();
+      render();
+
+      const quickBtn = document.getElementById('quickLogBtn');
+      if (quickBtn) {
+        quickBtn.addEventListener('click', () => {
+          quickBtn.classList.add('animate-pop');
+          setTimeout(() => quickBtn.classList.remove('animate-pop'), 250);
+          addLog();
+        });
+      }
+
+      const clearBtn = document.getElementById('clearAllBtn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', clearAll);
+      }
+
+      const exportCsvBtn = document.getElementById('exportCsvBtn');
+      if (exportCsvBtn) {
+        exportCsvBtn.addEventListener('click', exportCsv);
+      }
+
+      // Week navigation listeners
+      const prevWeekBtn = document.getElementById('prevWeekBtn');
+      if (prevWeekBtn) {
+        prevWeekBtn.addEventListener('click', () => {
+          weekOffset -= 1;
+          renderChart();
+        });
+      }
+
+      const nextWeekBtn = document.getElementById('nextWeekBtn');
+      if (nextWeekBtn) {
+        nextWeekBtn.addEventListener('click', () => {
+          if (weekOffset < 0) {
+            weekOffset += 1;
+            renderChart();
+          }
+        });
+      }
+
+      // Edit Modal listeners
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+
+      const skipDetailsBtn = document.getElementById('skipDetailsBtn');
+      if (skipDetailsBtn) skipDetailsBtn.addEventListener('click', closeModal);
+
+      const saveDetailsBtn = document.getElementById('saveDetailsBtn');
+      if (saveDetailsBtn) saveDetailsBtn.addEventListener('click', saveActiveLogDetails);
+
+      // Install Modal listeners
+      const openInstallGuideBtn = document.getElementById('openInstallGuideBtn');
+      if (openInstallGuideBtn) openInstallGuideBtn.addEventListener('click', openInstallModal);
+
+      const closeInstallModalBtn = document.getElementById('closeInstallModalBtn');
+      if (closeInstallModalBtn) closeInstallModalBtn.addEventListener('click', closeInstallModal);
+
+      const doneInstallModalBtn = document.getElementById('doneInstallModalBtn');
+      if (doneInstallModalBtn) doneInstallModalBtn.addEventListener('click', closeInstallModal);
+
+      const downloadHtmlBtn = document.getElementById('downloadHtmlBtn');
+      if (downloadHtmlBtn) downloadHtmlBtn.addEventListener('click', downloadHtmlApp);
+
+      const copyHtmlBtn = document.getElementById('copyHtmlBtn');
+      if (copyHtmlBtn) copyHtmlBtn.addEventListener('click', copyHtmlApp);
+
+      const notesInput = document.getElementById('logNotesInput');
+      if (notesInput) {
+        notesInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            saveActiveLogDetails();
+          }
+        });
+      }
+
+      // Close modals on escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal();
+          closeInstallModal();
+        }
+      });
+    });
+  </script>
+
+</body></html>
