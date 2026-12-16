@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -136,10 +135,7 @@
       </div>
     </section>
 
-    <!-- Bottom Footer Bar -->
-    <footer class="bg-[#5D4037] border border-[#4E342E] rounded-2xl p-4 text-sm text-[#FAF6EE] leading-relaxed shadow-sm">
-      <span class="font-bold">💡 Tip:</span> Use <strong>‹ Prev</strong> and <strong>Next ›</strong> on the chart to browse previous weeks, and tap <strong>📱 Download App</strong> above for instructions on saving it to your home screen.
-    </footer>
+
 
     <p class="text-center text-sm text-[#8D6E63]">v5.0</p>
 
@@ -486,8 +482,105 @@
 
       const poopPoint = createEmojiPointCanvas('💩', 22);
 
+      const chartBackdropPlugin = {
+        id: 'chartBackdrop',
+        beforeDraw(chart) {
+          const { ctx, chartArea } = chart;
+          if (!chartArea) return;
+          const { left, top, right, bottom, width, height } = chartArea;
+          const sx = width / 400;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(left, top, width, height);
+          ctx.clip();
+
+          // Upside-down two-curve graphic drawn in the top padding band above 12 AM (y = 0)
+          const zeroY = chart.scales.y ? chart.scales.y.getPixelForValue(0) : (top + 28);
+          const topH = Math.max(24, zeroY - top);
+          const syTop = topH / 38;
+          ctx.save();
+          ctx.translate(left, top);
+          ctx.scale(sx, syTop);
+
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, 16);
+          ctx.bezierCurveTo(28, 40, 162, 40, 200, 14);
+          ctx.bezierCurveTo(238, 40, 372, 40, 400, 16);
+          ctx.lineTo(400, 0);
+          ctx.closePath();
+          ctx.fillStyle = '#F5EFE2';
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.moveTo(0, 16);
+          ctx.bezierCurveTo(28, 40, 162, 40, 200, 14);
+          ctx.bezierCurveTo(238, 40, 372, 40, 400, 16);
+          ctx.strokeStyle = '#DFD1B8';
+          ctx.lineWidth = 2 / Math.max(sx, 0.5);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(200, 14);
+          ctx.lineTo(200, 3);
+          ctx.strokeStyle = '#DFD1B8';
+          ctx.lineWidth = 2 / Math.max(sx, 0.5);
+          ctx.lineCap = 'round';
+          ctx.stroke();
+          ctx.restore();
+
+          // Layered brown wave graphic along the bottom edge of the chart area
+          const waveH = Math.min(34, height * 0.11);
+          const syWave = waveH / 44;
+          ctx.save();
+          ctx.translate(left, bottom - waveH);
+          ctx.scale(sx, syWave);
+
+          // Back light blue wave
+          ctx.globalAlpha = 0.55;
+          ctx.fillStyle = '#BFE2EC';
+          ctx.beginPath();
+          ctx.moveTo(0, 18);
+          ctx.bezierCurveTo(60, 4, 110, 32, 175, 18);
+          ctx.bezierCurveTo(240, 4, 300, 30, 400, 14);
+          ctx.lineTo(400, 44);
+          ctx.lineTo(0, 44);
+          ctx.closePath();
+          ctx.fill();
+
+          // Middle sky blue wave
+          ctx.globalAlpha = 0.65;
+          ctx.fillStyle = '#7EC4DB';
+          ctx.beginPath();
+          ctx.moveTo(0, 26);
+          ctx.bezierCurveTo(70, 12, 130, 36, 205, 22);
+          ctx.bezierCurveTo(280, 8, 335, 34, 400, 20);
+          ctx.lineTo(400, 44);
+          ctx.lineTo(0, 44);
+          ctx.closePath();
+          ctx.fill();
+
+          // Front ocean blue wave
+          ctx.globalAlpha = 0.75;
+          ctx.fillStyle = '#4BA3C3';
+          ctx.beginPath();
+          ctx.moveTo(0, 33);
+          ctx.bezierCurveTo(55, 23, 125, 40, 195, 30);
+          ctx.bezierCurveTo(265, 20, 330, 40, 400, 28);
+          ctx.lineTo(400, 44);
+          ctx.lineTo(0, 44);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+
+          ctx.restore();
+        }
+      };
+
       chartInstance = new Chart(canvas.getContext('2d'), {
         type: 'scatter',
+        plugins: [chartBackdropPlugin],
         data: {
           datasets: [{
             label: 'Poop Log',
@@ -503,6 +596,9 @@
           responsive: true,
           maintainAspectRatio: false,
           animation: false,
+          layout: {
+            padding: { top: 6, bottom: 18 }
+          },
           plugins: {
             legend: { display: false },
             tooltip: {
@@ -524,6 +620,7 @@
           scales: {
             x: {
               type: 'linear',
+              position: 'top',
               min: -0.5,
               max: 6.5,
               grid: { color: '#EFE6D5' },
@@ -539,16 +636,19 @@
               }
             },
             y: {
-              min: 0,
-              max: 24,
+              min: -2.5,
+              max: 26,
               reverse: true,
               grid: { color: '#EFE6D5' },
+              afterBuildTicks: (axis) => {
+                axis.ticks = [0, 3, 6, 9, 12, 15, 18, 21, 24].map(v => ({ value: v }));
+              },
               ticks: {
                 stepSize: 3,
                 autoSkip: false,
                 font: { size: 12, family: 'Chewy', weight: '400' },
                 color: '#6D4C41',
-                callback: (val) => formatHourLabel(val)
+                callback: (val) => (val >= 0 && val <= 24 ? formatHourLabel(val) : '')
               }
             }
           }
@@ -838,9 +938,29 @@
       );
     }
 
+    // Hide the "Download App" button when launched as an installed home-screen app
+    function updateInstallButtonVisibility() {
+      const btn = document.getElementById('openInstallGuideBtn');
+      if (!btn) return;
+      const isStandalone =
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+        window.navigator.standalone === true;
+      btn.classList.toggle('hidden', isStandalone);
+    }
+
     // Initialize Event Listeners
     document.addEventListener('DOMContentLoaded', () => {
       setupPwaAssets();
+      updateInstallButtonVisibility();
+      if (window.matchMedia) {
+        const mq = window.matchMedia('(display-mode: standalone)');
+        if (mq.addEventListener) mq.addEventListener('change', updateInstallButtonVisibility);
+      }
+      window.addEventListener('appinstalled', () => {
+        const btn = document.getElementById('openInstallGuideBtn');
+        if (btn) btn.classList.add('hidden');
+        closeInstallModal();
+      });
       loadLogs();
       render();
 
