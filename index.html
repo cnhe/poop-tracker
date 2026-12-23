@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -171,7 +172,7 @@
 
 
 
-    <p class="text-center text-sm text-[#8D6E63]">v6.1</p>
+    <p class="text-center text-sm text-[#8D6E63]">v6.2</p>
 
   </div>
 
@@ -292,11 +293,15 @@
       <!-- Inline error banner visible above the modal backdrop -->
       <div id="groupModalError" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-3 text-sm text-rose-800 leading-relaxed"></div>
 
+      <!-- Inline status/confirmation banner visible above the modal backdrop -->
+      <div id="groupModalStatus" class="hidden bg-[#EFE6D5] border border-[#DFD1B8] rounded-2xl p-3 text-sm text-[#3E2723] leading-relaxed"></div>
+
       <!-- Not in a group view -->
       <div id="groupJoinView" class="space-y-4">
+        <div id="inviteLinkBanner" class="hidden bg-[#EFE6D5] border border-[#5D4037]/30 rounded-2xl p-3 text-sm text-[#3E2723] leading-relaxed text-center font-bold"></div>
         <div class="space-y-1.5">
           <label for="displayNameInput" class="block text-sm font-bold text-[#5D4037]">Your Display Name</label>
-          <input type="text" id="displayNameInput" maxlength="24" placeholder="e.g. Kevin" class="w-full text-sm px-3.5 py-2.5 border border-[#DFD1B8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#6D4C41] bg-[#FAF6EE] text-[#3E2723] placeholder-[#A1887F]">
+          <input type="text" id="displayNameInput" maxlength="24" placeholder="e.g. Sarah" class="w-full text-sm px-3.5 py-2.5 border border-[#DFD1B8] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#6D4C41] bg-[#FAF6EE] text-[#3E2723] placeholder-[#A1887F]">
         </div>
 
         <div class="bg-[#F5EFE2] rounded-2xl p-3.5 border border-[#E8DEC8] space-y-2.5">
@@ -330,6 +335,14 @@
             <span id="activeGroupCode" class="px-2.5 py-0.5 rounded-lg bg-[#FFFDF9] border border-[#DFD1B8] text-sm font-bold tracking-widest text-[#3E2723]">------</span>
             <button id="copyGroupCodeBtn" type="button" class="px-2.5 py-0.5 rounded-lg bg-[#5D4037] hover:bg-[#4E342E] text-[#FAF6EE] text-xs font-bold cursor-pointer">
               Copy
+            </button>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button id="shareInviteLinkBtn" type="button" class="flex-1 py-2 px-3 rounded-xl bg-[#5D4037] hover:bg-[#4E342E] text-[#FAF6EE] text-sm font-bold shadow-sm transition-colors cursor-pointer whitespace-nowrap">
+              🔗 Share Invite Link
+            </button>
+            <button id="copyInviteLinkBtn" type="button" class="py-2 px-3 rounded-xl bg-[#FFFDF9] hover:bg-[#EFE6D5] border border-[#DFD1B8] text-[#5D4037] text-sm font-bold transition-colors cursor-pointer whitespace-nowrap">
+              Copy Link
             </button>
           </div>
         </div>
@@ -380,6 +393,7 @@
     let groupMembers = []; // [{ user_id, display_name }]
     let memberLogsById = {}; // { [user_id]: [{ id, timestamp, notes }] }
     let viewingUserId = null; // null or currentUser.id = viewing own chart
+    let pendingInviteCode = null;
 
     function isSupabaseConfigured() {
       return (
@@ -894,6 +908,102 @@
       }
     }
 
+    let groupModalStatusTimeout;
+    function setGroupModalStatus(msg, autoHideMs = 0) {
+      const el = document.getElementById('groupModalStatus');
+      if (!el) return;
+      clearTimeout(groupModalStatusTimeout);
+      if (!msg) {
+        el.textContent = '';
+        el.classList.add('hidden');
+      } else {
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (autoHideMs > 0) {
+          groupModalStatusTimeout = setTimeout(() => {
+            el.textContent = '';
+            el.classList.add('hidden');
+          }, autoHideMs);
+        }
+      }
+    }
+
+    function getGroupInviteUrl() {
+      if (!groupMeta || !groupMeta.groupCode) return '';
+      try {
+        const url = new URL(window.location.href);
+        url.search = '';
+        url.hash = '';
+        url.searchParams.set('join', groupMeta.groupCode);
+        return url.toString();
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function clearJoinQueryParam() {
+      try {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has('join')) {
+          url.searchParams.delete('join');
+          window.history.replaceState({}, document.title, url.pathname + url.search + url.hash);
+        }
+      } catch (e) {}
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          setGroupModalStatus(successMsg, 2600);
+          showToast(successMsg);
+        } catch (e) {
+          setGroupModalError('Could not copy automatically. Code: ' + (groupMeta ? groupMeta.groupCode : text));
+        }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          setGroupModalStatus(successMsg, 2600);
+          showToast(successMsg);
+        }).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    function copyInviteLink() {
+      const link = getGroupInviteUrl();
+      if (!link) return;
+      copyTextToClipboard(link, 'Invite link copied!');
+    }
+
+    async function shareInviteLink() {
+      const link = getGroupInviteUrl();
+      if (!link) return;
+      const groupName = (groupMeta && groupMeta.groupName) ? groupMeta.groupName : 'my group';
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: 'Join my Poly Poop Tracker group',
+            text: `Join "${groupName}" on Poly Poop Tracker!`,
+            url: link
+          });
+          setGroupModalStatus('Invite link shared!', 2600);
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return; // User closed share sheet
+        }
+      }
+      copyTextToClipboard(link, 'Invite link copied!');
+    }
+
     function createUuid() {
       if (window.crypto && typeof window.crypto.randomUUID === 'function') {
         return window.crypto.randomUUID();
@@ -1146,8 +1256,14 @@
       const configured = isSupabaseConfigured();
       notice.classList.toggle('hidden', configured);
       setGroupModalError('');
+      setGroupModalStatus('');
 
-      if (groupMeta && groupMeta.groupId && configured) {
+      const inviteBanner = document.getElementById('inviteLinkBanner');
+      const codeInput = document.getElementById('joinCodeInput');
+      const forceJoinView = Boolean(pendingInviteCode);
+
+      if (groupMeta && groupMeta.groupId && configured && !forceJoinView) {
+        if (inviteBanner) inviteBanner.classList.add('hidden');
         joinView.classList.add('hidden');
         manageView.classList.remove('hidden');
         const gName = document.getElementById('activeGroupName');
@@ -1162,6 +1278,16 @@
         const dInput = document.getElementById('displayNameInput');
         if (dInput && groupMeta && groupMeta.displayName) {
           dInput.value = groupMeta.displayName;
+        }
+        if (pendingInviteCode) {
+          if (codeInput) codeInput.value = pendingInviteCode;
+          if (inviteBanner) {
+            inviteBanner.textContent = `You're invited to join group ${pendingInviteCode}! Enter your display name and tap Join.`;
+            inviteBanner.classList.remove('hidden');
+          }
+          setTimeout(() => { if (dInput) dInput.focus(); }, 60);
+        } else if (inviteBanner) {
+          inviteBanner.classList.add('hidden');
         }
       }
 
@@ -1220,6 +1346,8 @@
         if (mErr) throw mErr;
 
         groupMeta = { groupId, groupName, groupCode: code, displayName };
+        pendingInviteCode = null;
+        clearJoinQueryParam();
         saveGroupMeta();
         await syncLocalLogsToCloud();
         await fetchGroupData();
@@ -1284,6 +1412,8 @@
         if (mErr) throw mErr;
 
         groupMeta = { groupId: groupRow.id, groupName: groupRow.name, groupCode: groupRow.code, displayName };
+        pendingInviteCode = null;
+        clearJoinQueryParam();
         saveGroupMeta();
         await syncLocalLogsToCloud();
         await fetchGroupData();
@@ -1344,22 +1474,7 @@
 
     function copyGroupCode() {
       if (!groupMeta || !groupMeta.groupCode) return;
-      const code = groupMeta.groupCode;
-      const fallback = () => {
-        const ta = document.createElement('textarea');
-        ta.value = code;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); showToast(`Copied ${code}!`); } catch (e) {}
-        document.body.removeChild(ta);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).then(() => showToast(`Copied ${code}!`)).catch(fallback);
-      } else {
-        fallback();
-      }
+      copyTextToClipboard(groupMeta.groupCode, `Copied ${groupMeta.groupCode}!`);
     }
 
     // Export logs to CSV
@@ -1678,6 +1793,24 @@
       render();
       initSupabase();
 
+      // Check for invite link (?join=CODE)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const inviteParam = params.get('join');
+        if (inviteParam) {
+          const cleanCode = inviteParam.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+          if (cleanCode) {
+            if (groupMeta && groupMeta.groupCode && groupMeta.groupCode.toUpperCase() === cleanCode) {
+              clearJoinQueryParam();
+              showToast(`Already in ${groupMeta.groupName}!`);
+            } else {
+              pendingInviteCode = cleanCode;
+              openGroupModal();
+            }
+          }
+        }
+      } catch (e) {}
+
       const quickBtn = document.getElementById('quickLogBtn');
       if (quickBtn) {
         quickBtn.addEventListener('click', () => {
@@ -1818,6 +1951,12 @@
 
       const copyGroupCodeBtn = document.getElementById('copyGroupCodeBtn');
       if (copyGroupCodeBtn) copyGroupCodeBtn.addEventListener('click', copyGroupCode);
+
+      const shareInviteLinkBtn = document.getElementById('shareInviteLinkBtn');
+      if (shareInviteLinkBtn) shareInviteLinkBtn.addEventListener('click', shareInviteLink);
+
+      const copyInviteLinkBtn = document.getElementById('copyInviteLinkBtn');
+      if (copyInviteLinkBtn) copyInviteLinkBtn.addEventListener('click', copyInviteLink);
 
       // Close modals on escape
       document.addEventListener('keydown', (e) => {
