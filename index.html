@@ -1193,7 +1193,7 @@
         return;
       }
 
-      openBtn.textContent = groupMeta.groupCode;
+      openBtn.textContent = groupMeta.groupName || groupMeta.groupCode;
       refreshBtn.classList.remove('hidden');
 
       const { sunday: wkStart, saturdayEnd: wkEnd } = getWeekBounds(weekOffset);
